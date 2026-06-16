@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top-Down GTA-Style Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #111;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #game-canvas {
+            background: #222;
+            display: block;
+        }
+        
+        #minimap-canvas {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #444;
+            border-radius: 4px;
+        }
+        
+        #ui-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        #health-bar, #armor-bar {
+            height: 20px;
+            margin: 5px 0;
+            background: #333;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        #health-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444, #ff8888);
+            transition: width 0.2s;
+        }
+        
+        #armor-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4488ff, #88aaff);
+            transition: width 0.2s;
+        }
+        
+        #wanted-stars {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+        
+        .star {
+            color: #ffcc00;
+            text-shadow: 0 0 5px #ffcc00;
+        }
+        
+        #weapon-hud {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+        }
+        
+        #weapon-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto;
+            background: #444;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        #ammo-count {
+            margin-top: 5px;
+            font-size: 12px;
+        }
+        
+        #time-display {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+        }
+        
+        #controls-help {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+        
+        #controls-help.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <canvas id="minimap-canvas"></canvas>
+        
+        <div id="time-display">12:00 PM</div>
+        
+        <div id="ui-panel">
+            <div>Health: <span id="health-text">100</span>%</div>
+            <div id="health-bar"><div id="health-fill" style="width: 100%"></div></div>
+            <div>Armor: <span id="armor-text">100</span>%</div>
+            <div id="armor-bar"><div id="armor-fill" style="width: 100%"></div></div>
+            <div>Money: $<span id="money-text">0</span></div>
+            <div id="wanted-stars"></div>
+        </div>
+        
+        <div id="weapon-hud">
+            <div id="weapon-icon">🔫</div>
+            <div id="ammo-count">∞</div>
+        </div>
+        
+        <div id="loading">Loading...</div>
+        <div id="controls-help">
+            <h3>Controls</h3>
+            <p>WASD / Arrow Keys: Move</p>
+            <p>Space: Enter/Exit Vehicle</p>
+            <p>Left Click: Shoot</p>
+            <p>R: Reload</p>
+            <p>1-4: Select Weapon</p>
+            <p>H: Toggle Help</p>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
